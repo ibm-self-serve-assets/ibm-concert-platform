@@ -13,5 +13,3 @@
    </tr>
    
 </table>
-
-Install-Concert-Platform-On-VM-Connect-Instana

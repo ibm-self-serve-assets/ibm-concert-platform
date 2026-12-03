@@ -5,7 +5,7 @@ This document provides detailed, step-by-step instructions for installing **IBM 
 This guide is based on the official IBM documentation listed in the [References](#7-references) section.
 
 
-# 1. Prerequisites
+## 1. Prerequisites
 
 ### 1.1 VM and operating system
 
@@ -19,7 +19,7 @@ The following is the example VM sizing recorded for this testing/demo deployment
 | Storage | 256 GB |
 
 
-# 2. Install the Platform Hub
+## 2. Install the Platform Hub
 
 <details><summary>Click for more info</summary>
 
@@ -149,12 +149,12 @@ $INSTALL_DIR/logs/product_install_logs_{timestamp}.log
 
 </details>
 
-# 3. Configuring authentication
+## 3. Configuring authentication
 <details><summary>Click for more info</summary>
 
 IBM Concert platform uses Keycloak for identity and access management. Authentication is configured automatically during platform installation for K3s.
 
-## 3.1 Check registered redirect URIs
+### 3.1 Check registered redirect URIs
 
 Verify the registered redirect URIs by doing the below steps.
 
@@ -193,7 +193,7 @@ Current Redirect URIs:
 =========================================================
 ```
 
-## 3.2 Access the Keycloak admin console
+### 3.2 Access the Keycloak admin console
 
 #### URL 
 
@@ -220,12 +220,12 @@ KC_BOOTSTRAP_ADMIN_USERNAME=OGEyOTxxxxxxxxxxxxI2
 ```
 </details>
 
-# 4. Installing the data access layer
+## 4. Installing the data access layer
 <details><summary>Click for more info</summary>
 
 Install the data access layer to support Concert home, cross-capability queries, and AI features in multi-capability deployments
 
-## 4.1 Install the Data Access Layer component
+### 4.1 Install the Data Access Layer component
 
 #### Create workspace 
 
@@ -328,7 +328,7 @@ oauth2-xxxxxxxxxxxxxxxx                 1/1     Running   2 (19h ago)   19h
 group-xxxxxxxxxxxxxxxx                   1/1     Running   0             19h
 ```
 
-## 4.2 Register the administrator credentials
+### 4.2 Register the administrator credentials
 
 1. Set the required variables.
 
@@ -361,7 +361,7 @@ The output may be like this.
 {"username":"administrator","roles":[{"name":"ADMINISTRATOR"}],"showSharedUserSC":false}[root@gan-rh1 bin]#
 ```
 
-## 4.3 Connect to the platform hub
+### 4.3 Connect to the platform hub
 
 Register data access layer with the platform hub component. 
 
@@ -386,7 +386,7 @@ bash -c "curl -k -X POST https://localhost:7531/api/v1/registerGroupWithTurboLit
   -d '${JSON_BODY}'"
 ```
 
-## 4.4 Accessing Turbolite
+### 4.4 Accessing Turbolite
 
 Now you should be in a position to access the turbo lite installed as part of this installation.
 
@@ -398,10 +398,10 @@ Now you should be in a position to access the turbo lite installed as part of th
 
 </details>
 
-# 5. Installing capabilities
+## 5. Installing capabilities
 <details><summary>Click for more info</summary>
 
-## 5.1 Attach Instana to the Platform Hub
+### 5.1 Attach Instana to the Platform Hub
 
 1. Replace the **<INSTANCE_URL>** in the below command with your instana url.
 
@@ -417,14 +417,22 @@ cd $INSTALL_DIR/ibm-platform-hub/bin
 ```
 </details>
 
-# 6. Accessing the UI
+## 6. Accessing the Consoles
+
+<details><summary>Click for more info</summary>
+
+You can view all these consoles.
 
 1. Access the Platform Hub UI using details retrieved above
 2. Access the Keycloak using details retrieved above
 3. Access the Turbolite UI using details retrieved above
 
+</details>
 
-# 7. Reference
+
+## 7. Reference
+
+<details><summary>Click for more info</summary>
 
 Installing the platform hub
 https://www.ibm.com/docs/en/concert-platform/3.0.4?topic=guide-installing-platform-hub
@@ -438,4 +446,4 @@ https://www.ibm.com/docs/en/concert-platform/3.0.4?topic=guide-installing-data-a
 Installing capabilities
 https://www.ibm.com/docs/en/concert-platform/3.0.4?topic=guide-installing-capabilities
 
-*This article is a practical deployment walkthrough, not a replacement for IBM's product documentation. Commands and compatibility requirements should be rechecked when using a version other than 3.0.4.*
+</details>
