@@ -1,10 +1,11 @@
-# Installing IBM Concert Platform on a Virtual Machine and Connecting Instana
+# Installing IBM Concert Platform on a VM and Connecting Instana
 
-> **Scope:** IBM Concert Platform **3.0.4**, installed on a Linux virtual machine (VM), with an existing IBM Instana instance attached as the **Concert Observe** capability.
->
-> **Important:** This guide is based on the IBM documentation linked in [References](#7-references).
+This document provides detailed, step-by-step instructions for installing **IBM Concert Platform 3.0.4** on a Linux virtual machine (VM) and integrating it with an existing **IBM Instana** instance as the Concert Observe capability.
 
-## 1. Prerequisites
+This guide is based on the official IBM documentation listed in the [References](#7-references) section.
+
+
+# 1. Prerequisites
 
 ### 1.1 VM and operating system
 
@@ -12,13 +13,15 @@ The following is the example VM sizing recorded for this testing/demo deployment
 
 | Component | Example configuration |
 | --- | --- |
-| Operating system | RHEL 9.x/10.x, SUSE, or Ubuntu 22.04/24.04/26.04 |
+| Operating system | RHEL 9.x |
 | CPU | 16 vCPUs |
 | Memory | 32 GB RAM |
 | Storage | 256 GB |
 
 
-## 2. Install the Platform Hub
+# 2. Install the Platform Hub
+
+<details><summary>Click for more info</summary>
 
 ### 2.1 Obtain the entitlement key
 
@@ -144,9 +147,10 @@ $INSTALL_DIR/logs/product_install_logs_{timestamp}.log
 ```
 
 
-
+</details>
 
 # 3. Configuring authentication
+<details><summary>Click for more info</summary>
 
 IBM Concert platform uses Keycloak for identity and access management. Authentication is configured automatically during platform installation for K3s.
 
@@ -214,8 +218,10 @@ You may get the output like this.
 KC_BOOTSTRAP_ADMIN_PASSWORD=OGY4MGIxxxxxxxxxxxx4
 KC_BOOTSTRAP_ADMIN_USERNAME=OGEyOTxxxxxxxxxxxxI2
 ```
+</details>
 
 # 4. Installing the data access layer
+<details><summary>Click for more info</summary>
 
 Install the data access layer to support Concert home, cross-capability queries, and AI features in multi-capability deployments
 
@@ -390,14 +396,16 @@ Now you should be in a position to access the turbo lite installed as part of th
 | User Id | administrator | value of the dal_user variable |
 | Password | password-dal | value of the dal_password variable |
 
+</details>
+
 # 5. Installing capabilities
+<details><summary>Click for more info</summary>
 
 ## 5.1 Attach Instana to the Platform Hub
 
 1. Replace the **<INSTANCE_URL>** in the below command with your instana url.
 
 2. Run the below commnad to connect instana to hub.
-   
 ```bash
 cd $INSTALL_DIR/ibm-platform-hub/bin
 
@@ -407,6 +415,7 @@ cd $INSTALL_DIR/ibm-platform-hub/bin
   --namespace=ibm-platform-hub \
   --restart-hub=true
 ```
+</details>
 
 # 6. Accessing the UI
 
