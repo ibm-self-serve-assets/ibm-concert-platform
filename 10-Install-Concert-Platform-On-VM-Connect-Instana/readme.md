@@ -69,17 +69,16 @@ sudo ./manage-prereqs-vm --install --user=<vm-username>
 
 ### 2.5 Run setup
 
-
 1. In the below command replace the following.
 
 - entitlement-key : with your IBM entitlement key
-- vm-username : User name of VM
-- vm-password : Password of VM
+- platform-username : The administrator username for the platform login. Defaults to ibmconcert if omitted
+- platform-password : The administrator password for the platform login
 
 2. Run the below command.
 
 ```bash
-./setup --license_acceptance=YES --registry_password=<entitlement-key> --username=<vm-username> --password=<vm-password>
+./setup --license_acceptance=YES --registry_password=<entitlement-key> --username=<platform-username> --password=<platform-password>
 ```
 
 The installation configures K3s and deploys the platform hub. Wait for the setup command to complete successfully before continuing.
@@ -105,12 +104,14 @@ The above setup script might have displayed the logs like this below.
 
 #### UserId and Password
 
+If you havn't given the user/password in the above setup command, you can get them using the below commands.
+
 1. Run the below command to get the **user id** for the platform hub.
 ```bash
 kubectl get secret app-cfg-secret -n ibm-platform-hub -o jsonpath='{.data.SOLIS_AUTH_USERNAME}' | base64 -d; echo
 ```
 
-2. Run the below command to get the **Password** for the platform hub.
+1. Run the below command to get the **Password** for the platform hub.
 
 ``` bash
 kubectl get secret app-cfg-secret -n ibm-platform-hub -o jsonpath='{.data.SOLIS_AUTH_PASSWORD}' | base64 -d; echo
