@@ -78,6 +78,8 @@ sudo ./manage-prereqs-vm --install --user=<vm-username>
 2. Run the below command.
 
 ```bash
+cd "$INSTALL_DIR/bin"
+
 ./setup --license_acceptance=YES --registry_password=<entitlement-key> --username=<platform-username> --password=<platform-password>
 ```
 
@@ -159,16 +161,14 @@ IBM Concert platform uses Keycloak for identity and access management. Authentic
 
 Verify the registered redirect URIs by doing the below steps.
 
-1. In the below command replace the following.
-- keycloak-server-url : The Keycloak URL that includes the host and port where you installed the platform hub. for example : https://hub-host:13443/sys/internal/kc
-- namespace : ibm-platform-hub
+1. In the below command replace the **<vm_host_ip>** with IP of the VM.
 
 2. Run the below command.
 
 ```bash
 cd $INSTALL_DIR/ibm-platform-hub/bin
 
-./kc-manage-redirect-uri.sh --action=list --kc-url=<keycloak-server-url>  --namespace=<namespace>
+./kc-manage-redirect-uri.sh --action=list --kc-url=https://<vm_host_ip>:13443/sys/internal/kc --namespace=ibm-platform-hub
 ```
 
 You may get the output like this.
@@ -280,7 +280,13 @@ master-key-secret   Opaque   1      5s
 
 ### Create CR
 
-1. Open the sample CR in your editor.
+1. Download the CR
+
+```bash
+curl -O https://raw.githubusercontent.com/IBM/t8c-operator/8.21.5/deploy/samples/platform/turbolite/charts_v1_turbolite_cr.yaml
+```
+
+2. Open the sample CR in your editor.
 
 ```bash
 vi charts_v1_turbolite_cr.yaml
@@ -291,7 +297,7 @@ vi charts_v1_turbolite_cr.yaml
 ```
 spec:
   global:
-    externalIP: <your-external-ip>
+    externalIP: <vm_host_ip>
 ```
 
 3. Deploy the CR
@@ -334,7 +340,6 @@ group-xxxxxxxxxxxxxxxx                   1/1     Running   0             19h
 1. Set the required variables.
 
 ```
-namespace="<hub_namespace>"
 dal_url="<dal_url>"
 dal_user="administrator"
 dal_password="<dal_password>"
@@ -342,9 +347,8 @@ dal_password="<dal_password>"
 
 | Variable | sample value / format | Remarks |
 |---|---|---|
-| namespace | ibm-platform-hub | |
 | dal_url | https://<vm_host_ip>:443 | For vm_host_name, give the IP Adress of the  VM| 
-| dal_user | administrator | |
+| dal_user | administrator | Give any username as you like |
 | dal_password | password-dal | Give any password as you like|
 
 2. Register your credentials 
@@ -369,7 +373,7 @@ Register data access layer with the platform hub component.
 1. Retrieve the federated data access API key.
 ```bash
 APIKEY=$(
-  kubectl -n "${namespace}" \
+  kubectl -n ibm-platform-hub \
     get secret itom-secrets \
     -o jsonpath='{.data.BACKEND_APIKEY}' |
   base64 -d
