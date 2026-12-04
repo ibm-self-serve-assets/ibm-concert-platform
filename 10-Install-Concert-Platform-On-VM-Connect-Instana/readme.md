@@ -384,7 +384,7 @@ APIKEY=$(
 ```bash
 JSON_BODY="{\"group_id\":\"0000-0000-0000-0000-default\",\"account_id\":\"0000-0000-0000-0000\",\"turbolite_endpoint\":\"${dal_url}\",\"turbolite_user\":\"${dal_user}\",\"turbolite_password\":\"${dal_password}\"}"
 
-kubectl -n "${namespace}" exec deployment/ibm-itom-data-model-backend -- \
+kubectl -n ibm-platform-hub exec deployment/ibm-itom-data-model-backend -- \
 bash -c "curl -k -X POST https://localhost:7531/api/v1/registerGroupWithTurboLite \
   -H \"x-api-key: ${APIKEY}\" \
   -H \"Content-Type: application/json\" \
