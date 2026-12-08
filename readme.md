@@ -76,7 +76,7 @@ Installation guides are given below.
    </tr>
     <tr>
         <td rowspan="2">2</td>
-        <td>Hub and Concert on separate VMs</td>
+        <td rowspan="2">Hub and Concert on separate VMs</td>
         <td>Installing IBM Concert Platform on a VM   </td>
         <td><a href="./02-Install-Concert-Platform-On-VM">Link</a></td>
    </tr>
@@ -86,7 +86,7 @@ Installation guides are given below.
    </tr>
     <tr>
         <td rowspan="2">3</td>
-        <td>Hub with Instana for Observe</td>
+        <td rowspan="2">Hub with Instana for Observe</td>
         <td>Installing IBM Concert Platform on a VM   </td>
         <td><a href="./02-Install-Concert-Platform-On-VM">Link</a></td>
    </tr>
