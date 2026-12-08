@@ -1,0 +1,697 @@
+[root@gan-cprw21 ibm-concert]# $INSTALL_DIR/bin/setup --license_acceptance=y --username=xxxxxx --password=xxxxxx --registry_password=eyJ0xxxxxxxxxxxxxxxx
+Tue Dec  8 10:49:06 AM UTC 2026 INFO Found configuration file at: /root/ibm-concert/etc/params.ini
+Tue Dec  8 10:49:06 AM UTC 2026 INFO Loading parameters from params.ini for installation...
+Tue Dec  8 10:49:06 AM UTC 2026 DEBUG Unsetting 51 parameters to ensure clean state
+Tue Dec  8 10:49:06 AM UTC 2026 INFO Parameters loaded successfully from params.ini
+Tue Dec  8 10:49:06 AM UTC 2026 DEBUG Registry prefix 'cp.icr.io/cp' is valid for air-gap installation
+Tue Dec  8 10:49:06 AM UTC 2026 DEBUG Image archive directory does not exist: /root/ibm-concert/bin/../install-images/v3.1.0-347-20261001.071447-v3.1.0.x
+Tue Dec  8 10:49:06 AM UTC 2026 INFO Inspecting target platform...
+Tue Dec  8 10:49:06 AM UTC 2026 INFO Detected OS: Red Hat Enterprise Linux 9.6 (major version: 9)
+Tue Dec  8 10:49:06 AM UTC 2026 INFO System architecture detected: x86_64 (normalized: amd64)
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Target platform inspected
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for INSTALL_SECURECODER: FALSE
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for INSTALL_VEIAS: FALSE
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Determining the installation platform
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for HUB_FORM_FACTOR: k3s
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for CONCERT_FORM_FACTOR: k3s
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for DATAAPPS_FORM_FACTOR: k3s
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for WORKFLOWS_FORM_FACTOR: k3s
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for SECURECODER_FORM_FACTOR: k3s
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Checking if image with name ibm-solis-core is present in container runtime internal registry
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Image with name ibm-solis-core was NOT found in docker nor podman internal registry
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Hub image ibm-solis-core not detected in container runtime (std)
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Checking if image with name rojacore is present in container runtime internal registry
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Image with name rojacore was NOT found in docker nor podman internal registry
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Concert image rojacore not detected in container runtime (std)
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Checking if image with name dataapps-setup is present in container runtime internal registry
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Image with name dataapps-setup was NOT found in docker nor podman internal registry
+Tue Dec  8 10:49:07 AM UTC 2026 INFO DataApps image dataapps-setup not detected in container runtime (std)
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Platform determination completed successfully
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Concert will be installed on k3s
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Data Apps will be installed on k3s
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Concert Workflows will be installed on k3s
+Tue Dec  8 10:49:07 AM UTC 2026 INFO K3s required for installation
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Setup logs available at: /root/ibm-concert/bin/../logs/product_install_logs_20261208_024907.log
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Validating parameters...
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for SCALE_CONFIG_CONCERT: level_k3s
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for CONCERT_NS: ibm-concert
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for STORAGE_CLASS_CONCERT: local-path
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for ENABLE_BUDDY: TRUE
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for FILE_STORAGE_CLASS_CONCERT: local-path
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for SCALE_CONFIG_DATAAPPS: level_k3s
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for DATAAPPS_NS: ibm-concert-dataapps
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for STORAGE_CLASS_DATAAPPS: local-path
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for WORKFLOWS_IMAGE_REGISTRY_SUFFIX: /concert
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for WORKFLOWS_NS: ibm-concert-workflows
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Auto detection of Concert Workflows instance address: gan-cprw21.fyre.ibm.com
+Tue Dec  8 10:49:07 AM UTC 2026 INFO WORKFLOWS_INSTANCE_ADDRESS validation passed.
+Tue Dec  8 10:49:07 AM UTC 2026 INFO The address configured in WORKFLOWS_INSTANCE_ADDRESS responded to ping.
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for WORKFLOWS_ENABLE_FAAS: TRUE
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for WORKFLOWS_ENABLE_ISTIO: FALSE
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for WORKFLOWS_FLOW_PAUSE_ENABLED: TRUE
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for WORKFLOWS_USER_WORKER_TOKEN_DURATION: 3600
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for WORKFLOWS_TERMINATION_TIMEOUT: 1800
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for WORKFLOWS_FAAS_NS: ibm-concert-workflows-faas
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for WORKFLOWS_ENABLE_MCP_SERVER: TRUE
+Tue Dec  8 10:49:07 AM UTC 2026 INFO MCP Built-in Server is enabled. If you want to disable it, change WORKFLOWS_ENABLE_MCP_SERVER to false in params.ini file
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for WORKFLOWS_INSTALL_ALL_INTEGRATIONS: TRUE
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for DOCKER_EXE: docker
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for SKIP_DISK_SPACE_CHECK: FALSE
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for SKIP_CPU_MEMORY_CHECK: FALSE
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for INSTALL_EKS: FALSE
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Using default value for ENABLE_AI: FALSE
+Tue Dec  8 10:49:07 AM UTC 2026 INFO AI is disabled - skipping validation of AI service parameters
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Parameter validation completed successfully
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Target namespaces (3): Concert (ibm-concert) Concert Workflows (ibm-concert-workflows) Data Apps (ibm-concert-dataapps)
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Full namespace list:  ibm-concert ibm-concert-workflows ibm-concert-dataapps
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Installing on VM
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Running as root - installing VM prerequisites...
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Inspecting target platform...
+Tue Dec  8 10:49:07 AM UTC 2026 INFO Detected OS: Red Hat Enterprise Linux 9.6 (major version: 9)
+Tue Dec  8 10:49:07 AM UTC 2026 INFO System architecture detected: x86_64 (normalized: amd64)
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Target platform inspected
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Using default value for HUB_FORM_FACTOR: k3s
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Using default value for CONCERT_FORM_FACTOR: k3s
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Using default value for DATAAPPS_FORM_FACTOR: k3s
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Using default value for WORKFLOWS_FORM_FACTOR: k3s
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Using default value for SECURECODER_FORM_FACTOR: k3s
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Checking if image with name ibm-solis-core is present in container runtime internal registry
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Image with name ibm-solis-core was NOT found in docker nor podman internal registry
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Hub image ibm-solis-core not detected in container runtime (std)
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Checking if image with name rojacore is present in container runtime internal registry
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Image with name rojacore was NOT found in docker nor podman internal registry
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Concert image rojacore not detected in container runtime (std)
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Checking if image with name dataapps-setup is present in container runtime internal registry
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Image with name dataapps-setup was NOT found in docker nor podman internal registry
+Tue Dec  8 10:49:08 AM UTC 2026 INFO DataApps image dataapps-setup not detected in container runtime (std)
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Platform determination completed successfully
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Concert will be installed on k3s
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Data Apps will be installed on k3s
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Concert Workflows will be installed on k3s
+Tue Dec  8 10:49:08 AM UTC 2026 INFO K3s required for installation
+Tue Dec  8 10:49:08 AM UTC 2026 INFO Dependency required: helm
+INFO: Delegating to upstream manage-prereqs-vm with args: --install --skip-k3s-restart --dependency=helm
+[2026-12-08 02:49:08] RUNID:1796726948 ==========================================================================
+[2026-12-08 02:49:08] RUNID:1796726948     manage-prereqs-vm - IBM Concert Platform Prerequisites Management Script
+[2026-12-08 02:49:08] RUNID:1796726948 ==========================================================================
+[2026-12-08 02:49:08] RUNID:1796726948 No --user specified, will configure root user for environment
+[2026-12-08 02:49:08] RUNID:1796726948 Install action: installing K3s/Kubernetes, helm, and configuring system prerequisites
+[2026-12-08 02:49:08] RUNID:1796726948 Inspecting target platform...
+[2026-12-08 02:49:08] RUNID:1796726948 Detected OS: Red Hat Enterprise Linux 9.6 (major version: 9)
+[2026-12-08 02:49:08] RUNID:1796726948 System architecture detected: x86_64 (normalized: amd64)
+[2026-12-08 02:49:08] RUNID:1796726948 Target platform inspected
+[2026-12-08 02:49:08] RUNID:1796726948 Platform architecture check passed: x86_64 (amd64)
+[2026-12-08 02:49:08] RUNID:1796726948 Installing prerequisites...
+[2026-12-08 02:49:08] RUNID:1796726948 Checking and configuring OS utilities...
+[2026-12-08 02:49:08] RUNID:1796726948 Utility 'jq' is already installed
+[2026-12-08 02:49:08] RUNID:1796726948 Utility 'envsubst' is already installed
+[2026-12-08 02:49:08] RUNID:1796726948 Utility 'openssl' is already installed
+[2026-12-08 02:49:08] RUNID:1796726948 OS utilities configured successfully
+[2026-12-08 02:49:08] RUNID:1796726948 Configuring RHEL-specific prerequisites...
+[2026-12-08 02:49:09] RUNID:1796726948 RHEL-specific prerequisites configured successfully
+[2026-12-08 02:49:09] RUNID:1796726948 k3s is already installed (version: v1.33.4+k3s1)
+[2026-12-08 02:49:09] RUNID:1796726948 Waiting for K3s healthy state...
+[2026-12-08 02:49:09] RUNID:1796726948 ... max wait time: 120 seconds, checking every 2 seconds
+[2026-12-08 02:49:10] RUNID:1796726948 K3s is healthy (after 0 seconds)
+[2026-12-08 02:49:10] RUNID:1796726948 Configuring K3s config file access...
+[2026-12-08 02:49:10] RUNID:1796726948 Configuring K3s symbolic link...
+[2026-12-08 02:49:10] RUNID:1796726948 K3s configuration completed successfully (restart not needed)
+[2026-12-08 02:49:10] RUNID:1796726948 Waiting for K3s healthy state...
+[2026-12-08 02:49:10] RUNID:1796726948 ... max wait time: 120 seconds, checking every 2 seconds
+[2026-12-08 02:49:10] RUNID:1796726948 K3s is healthy (after 0 seconds)
+[2026-12-08 02:49:10] RUNID:1796726948 helm is already installed (version: v3.20.0+gb2e4314)
+[2026-12-08 02:49:10] RUNID:1796726948 Configuring environment variables...
+[2026-12-08 02:49:10] RUNID:1796726948 Environment already configured in /root/.bashrc
+[2026-12-08 02:49:10] RUNID:1796726948 Environment configuration completed for user: root
+Script execution log file: /root/ibm-concert/concert-hub/install-utils/logs/manage-prereqs-vm-1796726948.log
+Tue Dec  8 10:49:10 AM UTC 2026 INFO Configuring insecure registry for k3s...
+Tue Dec  8 10:49:10 AM UTC 2026 INFO Configuring insecure registry for address: gan-cprw21.fyre.ibm.com
+Tue Dec  8 10:49:10 AM UTC 2026 INFO Registry configuration already exists for gan-cprw21.fyre.ibm.com, skipping configuration
+Tue Dec  8 10:49:10 AM UTC 2026 INFO Restarting k3s service to apply the configuration changes...
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Waiting for k3s service unit to start...
+Tue Dec  8 10:49:19 AM UTC 2026 INFO k3s service unit was started
+Tue Dec  8 10:49:19 AM UTC 2026 INFO No .bashrc modifications detected
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Sourcing environment variables from ~/.bashrc...
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Validating VM prerequisites...
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Inspecting target platform...
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Detected OS: Red Hat Enterprise Linux 9.6 (major version: 9)
+Tue Dec  8 10:49:19 AM UTC 2026 INFO System architecture detected: x86_64 (normalized: amd64)
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Target platform inspected
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Using default value for HUB_FORM_FACTOR: k3s
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Using default value for CONCERT_FORM_FACTOR: k3s
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Using default value for DATAAPPS_FORM_FACTOR: k3s
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Using default value for WORKFLOWS_FORM_FACTOR: k3s
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Using default value for SECURECODER_FORM_FACTOR: k3s
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Checking if image with name ibm-solis-core is present in container runtime internal registry
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Image with name ibm-solis-core was NOT found in docker nor podman internal registry
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Hub image ibm-solis-core not detected in container runtime (std)
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Checking if image with name rojacore is present in container runtime internal registry
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Image with name rojacore was NOT found in docker nor podman internal registry
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Concert image rojacore not detected in container runtime (std)
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Checking if image with name dataapps-setup is present in container runtime internal registry
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Image with name dataapps-setup was NOT found in docker nor podman internal registry
+Tue Dec  8 10:49:19 AM UTC 2026 INFO DataApps image dataapps-setup not detected in container runtime (std)
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Platform determination completed successfully
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Concert will be installed on k3s
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Data Apps will be installed on k3s
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Concert Workflows will be installed on k3s
+Tue Dec  8 10:49:19 AM UTC 2026 INFO K3s required for installation
+Tue Dec  8 10:49:19 AM UTC 2026 INFO Dependency required: helm
+INFO: Delegating to upstream manage-prereqs-vm with args: --validate --dependency=helm
+[2026-12-08 02:49:19] RUNID:1796726959 ==========================================================================
+[2026-12-08 02:49:19] RUNID:1796726959     manage-prereqs-vm - IBM Concert Platform Prerequisites Management Script
+[2026-12-08 02:49:19] RUNID:1796726959 ==========================================================================
+[2026-12-08 02:49:19] RUNID:1796726959 Validate action: validating system prerequisites and configuration
+[2026-12-08 02:49:19] RUNID:1796726959 Inspecting target platform...
+[2026-12-08 02:49:19] RUNID:1796726959 Detected OS: Red Hat Enterprise Linux 9.6 (major version: 9)
+[2026-12-08 02:49:20] RUNID:1796726959 System architecture detected: x86_64 (normalized: amd64)
+[2026-12-08 02:49:20] RUNID:1796726959 Target platform inspected
+[2026-12-08 02:49:20] RUNID:1796726959 Platform architecture check passed: x86_64 (amd64)
+[2026-12-08 02:49:20] RUNID:1796726959 Validating prerequisites...
+[2026-12-08 02:49:20] RUNID:1796726959 Validating OS utilities...
+[2026-12-08 02:49:20] RUNID:1796726959 Utility 'jq' is available
+[2026-12-08 02:49:20] RUNID:1796726959 Utility 'envsubst' is available
+[2026-12-08 02:49:20] RUNID:1796726959 Utility 'openssl' is available
+[2026-12-08 02:49:20] RUNID:1796726959 OS utilities validated successfully
+[2026-12-08 02:49:20] RUNID:1796726959 Validating RHEL-specific prerequisites...
+[2026-12-08 02:49:21] RUNID:1796726959 RHEL-specific prerequisites validated successfully
+[2026-12-08 02:49:21] RUNID:1796726959 K3s installation detected
+[2026-12-08 02:49:21] RUNID:1796726959 KUBECONFIG environment variable is set: /etc/rancher/k3s/k3s.yaml
+[2026-12-08 02:49:21] RUNID:1796726959 KUBECONFIG file exists and is accessible
+[2026-12-08 02:49:21] RUNID:1796726959 Testing kubectl connectivity to K3s cluster...
+[2026-12-08 02:49:21] RUNID:1796726959 kubectl can successfully connect to the K3s cluster
+[2026-12-08 02:49:21] RUNID:1796726959 Waiting for K3s healthy state...
+[2026-12-08 02:49:21] RUNID:1796726959 ... max wait time: 120 seconds, checking every 2 seconds
+[2026-12-08 02:49:22] RUNID:1796726959 K3s is healthy (after 0 seconds)
+[2026-12-08 02:49:22] RUNID:1796726959 Checking that Traefik is not installed in K3s cluster...
+[2026-12-08 02:49:22] RUNID:1796726959 Traefik is not installed (correct)
+[2026-12-08 02:49:22] RUNID:1796726959 helm detected (version: v3.20.0+gb2e4314)
+[2026-12-08 02:49:22] RUNID:1796726959 Testing helm connectivity to K3s cluster...
+[2026-12-08 02:49:22] RUNID:1796726959 helm can successfully connect to the K3s cluster
+[2026-12-08 02:49:22] RUNID:1796726959 All prerequisites validated successfully
+Script execution log file: /root/ibm-concert/concert-hub/install-utils/logs/manage-prereqs-vm-1796726959.log
+Tue Dec  8 10:49:22 AM UTC 2026 INFO
+Tue Dec  8 10:49:22 AM UTC 2026 INFO ------------------ Checking CPU and memory capacity ------------------
+Tue Dec  8 10:49:22 AM UTC 2026 INFO
+Tue Dec  8 10:49:22 AM UTC 2026 INFO CPU capacity check PASS.
+Tue Dec  8 10:49:22 AM UTC 2026 INFO Detected: 16 vCPU.
+Tue Dec  8 10:49:22 AM UTC 2026 INFO
+Tue Dec  8 10:49:22 AM UTC 2026 INFO Memory capacity check PASS.
+Tue Dec  8 10:49:22 AM UTC 2026 INFO Detected: 66 GB.
+Tue Dec  8 10:49:22 AM UTC 2026 INFO
+Tue Dec  8 10:49:22 AM UTC 2026 INFO CPU and memory capacity pre-check PASSED.
+Tue Dec  8 10:49:22 AM UTC 2026 INFO
+Tue Dec  8 10:49:22 AM UTC 2026 INFO ---------------------- Checking free disk space ----------------------
+Tue Dec  8 10:49:22 AM UTC 2026 INFO
+Tue Dec  8 10:49:22 AM UTC 2026 INFO [Kubernetes]     /var/lib/rancher/k3s
+Tue Dec  8 10:49:22 AM UTC 2026 INFO [Kubernetes PVC] /var/lib/rancher/k3s/storage
+Tue Dec  8 10:49:22 AM UTC 2026 INFO
+Tue Dec  8 10:49:22 AM UTC 2026 INFO Disk space check PASS on filesystem '/dev/mapper/rhel-root' (mount: /).
+Tue Dec  8 10:49:22 AM UTC 2026 INFO Storage targets: Concert, Concert PVC, Concert Workflows, Concert Workflows PVC, Data Apps, Data Apps PVC
+Tue Dec  8 10:49:22 AM UTC 2026 INFO Available: 1469 GiB.
+Tue Dec  8 10:49:22 AM UTC 2026 INFO
+Tue Dec  8 10:49:22 AM UTC 2026 INFO Disk space pre-check PASSED.
+Tue Dec  8 10:49:22 AM UTC 2026 INFO
+Tue Dec  8 10:49:22 AM UTC 2026 INFO ----------------------------------------------------------------------
+Tue Dec  8 10:49:22 AM UTC 2026 INFO
+ibm-concert
+Tue Dec  8 10:49:23 AM UTC 2026 INFO creating namespace ibm-concert
+namespace/ibm-concert created
+ibm-concert-workflows
+Tue Dec  8 10:49:23 AM UTC 2026 INFO creating namespace ibm-concert-workflows
+namespace/ibm-concert-workflows created
+ibm-concert-dataapps
+Tue Dec  8 10:49:23 AM UTC 2026 INFO creating namespace ibm-concert-dataapps
+namespace/ibm-concert-dataapps created
+Tue Dec  8 10:49:24 AM UTC 2026 INFO Building parameters for installations
+build data apps params
+build concert params
+Tue Dec  8 10:49:24 AM UTC 2026 INFO Config updated in /root/ibm-concert/bin/../concert-hub/localstorage/volumes/infra/solis-env/config-params.env
+Tue Dec  8 10:49:24 AM UTC 2026 INFO Inspecting target platform...
+Tue Dec  8 10:49:24 AM UTC 2026 INFO Detected OS: Red Hat Enterprise Linux 9.6 (major version: 9)
+Tue Dec  8 10:49:24 AM UTC 2026 INFO System architecture detected: x86_64 (normalized: amd64)
+Tue Dec  8 10:49:24 AM UTC 2026 INFO Target platform inspected
+Tue Dec  8 10:49:24 AM UTC 2026 INFO Remote Hub connectivity check started.
+Tue Dec  8 10:49:24 AM UTC 2026 INFO Using namespace 'ibm-concert' for Remote Hub validation job.
+Tue Dec  8 10:49:24 AM UTC 2026 INFO K3s/Kubernetes installation detected.
+Tue Dec  8 10:49:24 AM UTC 2026 INFO Creating Remote Hub validation job in namespace 'ibm-concert'...
+job.batch/remote-hub-validation-1796726946 created
+Tue Dec  8 10:49:25 AM UTC 2026 INFO Waiting for Remote Hub validation job (timeout: 30s)...
+Tue Dec  8 10:49:26 UTC 2026 INFO ========== Remote Hub Validation Results ==========
+Tue Dec  8 10:49:26 UTC 2026 INFO Remote Hub readiness check succeeded.
+Tue Dec  8 10:49:26 UTC 2026 INFO Remote Hub access key validation succeeded.
+Tue Dec  8 10:49:26 UTC 2026 INFO Remote Hub connectivity check completed successfully.
+Tue Dec  8 10:49:26 UTC 2026 INFO ===================================================
+Tue Dec  8 10:49:29 AM UTC 2026 INFO Remote Hub validation job completed.
+Tue Dec  8 10:49:29 AM UTC 2026 INFO Installing products
+Tue Dec  8 10:49:29 AM UTC 2026 INFO Skipping Hub installation
+Tue Dec  8 10:49:29 AM UTC 2026 INFO Skipping ITOM installation (parameter 'ENABLE_CROSS_PRODUCT_INTEGRATION' set to: '')
+
+================================================================================
+Tue Dec  8 10:49:29 AM UTC 2026 INFO STARTING INSTALLATION: Concert
+================================================================================
+
+Tue Dec  8 10:49:29 AM UTC 2026 RUNID:1796726946 INFO Namespace: ibm-concert
+Tue Dec  8 10:49:29 AM UTC 2026 RUNID:1796726946 INFO preview:
+Tue Dec  8 10:49:29 AM UTC 2026 RUNID:1796726946 INFO storage_class: local-path
+Tue Dec  8 10:49:29 AM UTC 2026 RUNID:1796726946 INFO file_storage_class: local-path
+Tue Dec  8 10:49:29 AM UTC 2026 RUNID:1796726946 INFO enable_buddy: true
+Tue Dec  8 10:49:29 AM UTC 2026 RUNID:1796726946 INFO scale_config: level_k3s
+Tue Dec  8 10:49:29 AM UTC 2026 RUNID:1796726946 INFO enable_hpa:
+Tue Dec  8 10:49:29 AM UTC 2026 RUNID:1796726946 INFO ip_families:
+Tue Dec  8 10:49:29 AM UTC 2026 RUNID:1796726946 INFO Starting deployment
+Build version is overridden as v3.1.0-347-20261001.071447-v3.1.0.x
+Tue Dec  8 10:49:30 AM UTC 2026 RUNID:1796726969 INFO ConfigMap app-build-cfg-cm does not exist. Its a new deployment.
+Tue Dec  8 10:49:30 AM UTC 2026 RUNID:1796726969 INFO deploy-k8s: ibm-concert
+Tue Dec  8 10:49:30 AM UTC 2026 RUNID:1796726969 INFO REGISTRY: cp.icr.io/cp/concert
+Tue Dec  8 10:49:30 AM UTC 2026 RUNID:1796726969 INFO IMAGE TAG: v3.1.0-347-20261001.071447-v3.1.0.x
+Tue Dec  8 10:49:30 AM UTC 2026 RUNID:1796726969 INFO NAMESPACE: ibm-concert
+Tue Dec  8 10:49:30 AM UTC 2026 RUNID:1796726969 INFO ROJA_k8s_cfg: sw_ent_native
+Tue Dec  8 10:49:30 AM UTC 2026 RUNID:1796726969 INFO initiating setup for ibm-concert..
+Tue Dec  8 10:49:30 AM UTC 2026 RUNID:1796726969 INFO Checking for running schema-validation jobs in namespace 'ibm-concert'...
+Tue Dec  8 10:49:31 AM UTC 2026 RUNID:1796726969 INFO No running schema-validation jobs found.
+Tue Dec  8 10:49:31 AM UTC 2026 RUNID:1796726969 INFO using existing namespace: ibm-concert
+RUNASUSER: 1000
+RUNASGROUP: 1000
+FS_GROUPID: 1000
+SUPP_GROUPID: 1000
+Tue Dec  8 10:49:31 AM UTC 2026 RUNID:1796726969 INFO For VM deployment on k3s, the Buddy PVCs are going to be set to ReadWriteOnce
+Tue Dec  8 10:49:33 AM UTC 2026 RUNID:1796726969 INFO setting up registry pull secrets for cp.icr.io/cp/concert
+secret/regcred created
+Tue Dec  8 10:49:33 AM UTC 2026 RUNID:1796726969 INFO generating secrets
+Tue Dec  8 10:49:33 AM UTC 2026 RUNID:1796726969 INFO kc_kust: setup
+# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.
+serviceaccount/roja-mgmt-sa created
+role.rbac.authorization.k8s.io/roja-mgmt-role created
+rolebinding.rbac.authorization.k8s.io/roja-mgmt-rb created
+configmap/app-cfg-cm created
+configmap/appdb-custom created
+configmap/configdb-custom created
+secret/app-cfg-oob-secret created
+secret/app-cfg-secret created
+job.batch/roja-mgmt-init-tls-job created
+job.batch/roja-mgmt-job created
+Tue Dec  8 10:49:34 AM UTC 2026 RUNID:1796726969 INFO wait_for_job: ibm-concert -  component=roja-mgmt-init-tls
+0...
+0... 1...
+Tue Dec  8 10:50:41 AM UTC 2026 RUNID:1796726969 INFO ibm-concert component=roja-mgmt-init-tls succeeded: 1. Completion time: 2026-12-08T10:50:18Z
+Tue Dec  8 10:50:41 AM UTC 2026 RUNID:1796726969 INFO setup: ibm-concert
+Using config sw_ent_native
+Tue Dec  8 10:50:41 AM UTC 2026 RUNID:1796726969 INFO sw_ent_native: ibm-concert
+Tue Dec  8 10:50:41 AM UTC 2026 RUNID:1796726969 INFO kc_kust: pre-reqs
+# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.
+serviceaccount/app-sa created
+configmap/app-build-cfg-cm created
+service/ibm-roja-appdb-svc created
+service/ibm-roja-configdb-svc created
+service/ibm-roja-minio-svc created
+service/roja-minio created
+persistentvolumeclaim/roja-appdb-pvc created
+persistentvolumeclaim/roja-buddy-bob-pvc created
+persistentvolumeclaim/roja-buddy-pvc created
+persistentvolumeclaim/roja-configdb-pvc created
+deployment.apps/roja-postgres-appdb created
+deployment.apps/roja-postgres-configdb created
+statefulset.apps/roja-minio created
+Tue Dec  8 10:50:42 AM UTC 2026 RUNID:1796726969 INFO kc_kust: app-prep
+# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.
+job.batch/roja-pre-job created
+Tue Dec  8 10:50:43 AM UTC 2026 RUNID:1796726969 INFO wait_for_job: ibm-concert -  component=roja-prep
+0...
+0... 1... 2... 3... 4... 5... 6... 7... 8... 9... 10... 11...
+Tue Dec  8 10:56:55 AM UTC 2026 RUNID:1796726969 INFO ibm-concert component=roja-prep succeeded: 1. Completion time: 2026-12-08T10:56:41Z
+Tue Dec  8 10:56:55 AM UTC 2026 RUNID:1796726969 INFO kc_kust: app-base
+# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.
+configmap/concert-solis-gw-custom-conf created
+configmap/solis-env-cm created
+service/ibm-concert-external-gw-svc created
+service/ibm-concert-internal-solis-gw-svc created
+service/ibm-concert-solis-gw-svc created
+service/ibm-roja-compliance-svc created
+service/ibm-roja-g-fwk-svc created
+service/ibm-roja-ingestion-common-svc created
+service/ibm-roja-ingestion-svc created
+service/ibm-roja-mgmt-svc created
+service/ibm-roja-pipeline-svc created
+service/ibm-roja-portal-gw-svc created
+service/ibm-roja-py-utils created
+service/ibm-roja-py-utils-svc created
+service/ibm-roja-sra-svc created
+service/ibm-roja-ui-svc created
+service/ibm-rojacore created
+service/ibm-rojacore-svc created
+deployment.apps/concert-solis-gw created
+deployment.apps/roja-compliance created
+deployment.apps/roja-g-fwk created
+deployment.apps/roja-ingestion created
+deployment.apps/roja-ingestion-common created
+deployment.apps/roja-mgmt created
+deployment.apps/roja-pipeline created
+deployment.apps/roja-portal-gw created
+deployment.apps/roja-py-utils created
+deployment.apps/roja-sra created
+deployment.apps/roja-ui created
+deployment.apps/rojacore created
+Tue Dec  8 10:56:57 AM UTC 2026 RUNID:1796726969 INFO kc_kust: schema-validation
+# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.
+job.batch/schema-validation-controller-job created
+Tue Dec  8 10:56:57 AM UTC 2026 RUNID:1796726969 INFO kc_kust: app-metering-events
+# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.
+cronjob.batch/concert-metering-aggregate-cronjob created
+cronjob.batch/concert-metering-cronjob created
+Tue Dec  8 10:56:58 AM UTC 2026 RUNID:1796726969 INFO Deploying Buddy resources
+Tue Dec  8 10:56:58 AM UTC 2026 RUNID:1796726969 INFO kc_kust: app-buddy
+# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.
+service/ibm-roja-buddy-svc created
+service/ibm-roja-mcp-svc created
+deployment.apps/roja-buddy created
+deployment.apps/roja-mcp created
+Waiting for deployment "concert-solis-gw" rollout to finish: 0 of 1 updated replicas are available...
+deployment "concert-solis-gw" successfully rolled out
+Waiting for deployment "roja-buddy" rollout to finish: 0 of 1 updated replicas are available...
+deployment "roja-buddy" successfully rolled out
+deployment "roja-compliance" successfully rolled out
+deployment "roja-g-fwk" successfully rolled out
+deployment "roja-ingestion" successfully rolled out
+deployment "roja-ingestion-common" successfully rolled out
+deployment "roja-mcp" successfully rolled out
+deployment "roja-mgmt" successfully rolled out
+deployment "roja-pipeline" successfully rolled out
+deployment "roja-portal-gw" successfully rolled out
+deployment "roja-postgres-appdb" successfully rolled out
+deployment "roja-postgres-configdb" successfully rolled out
+deployment "roja-py-utils" successfully rolled out
+deployment "roja-sra" successfully rolled out
+deployment "roja-ui" successfully rolled out
+deployment "rojacore" successfully rolled out
+partitioned roll out complete: 1 new pods have been updated...
+Tue Dec  8 10:58:35 AM UTC 2026 RUNID:1796726969 INFO  ROJA_k8s_cfg ibm-concert : completed.
+
+--------------------------------------------------------------------------------
+Tue Dec  8 10:58:35 AM UTC 2026 INFO COMPLETED: Concert - SUCCESS (Duration: 546s)
+--------------------------------------------------------------------------------
+
+Tue Dec  8 10:58:35 AM UTC 2026 INFO Setting up load balancer service for Concert...
+service/ibm-concert-solis-gw-svc-lb created
+Tue Dec  8 10:58:36 AM UTC 2026 INFO hub_url is set to https://9.46.75.118:13443
+Tue Dec  8 10:58:36 AM UTC 2026 INFO Attaching Hub to components
+/root/ibm-concert/concert/k8s/hub-attach ibm-concert https://9.46.75.118:13443 HUB_ACCESS_KEY
+secret/app-cfg-oob-secret patched
+configmap/solis-env-cm configured
+configmap/app-cfg-cm patched
+deployment.apps/concert-solis-gw restarted
+deployment.apps/roja-buddy restarted
+deployment.apps/roja-compliance restarted
+deployment.apps/roja-g-fwk restarted
+deployment.apps/roja-ingestion restarted
+deployment.apps/roja-ingestion-common restarted
+deployment.apps/roja-mcp restarted
+deployment.apps/roja-mgmt restarted
+deployment.apps/roja-pipeline restarted
+deployment.apps/roja-portal-gw restarted
+deployment.apps/roja-postgres-appdb restarted
+deployment.apps/roja-postgres-configdb restarted
+deployment.apps/roja-py-utils restarted
+deployment.apps/roja-sra restarted
+deployment.apps/roja-ui restarted
+deployment.apps/rojacore restarted
+Waiting for deployment "concert-solis-gw" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "concert-solis-gw" rollout to finish: 1 old replicas are pending termination...
+deployment "concert-solis-gw" successfully rolled out
+deployment "roja-buddy" successfully rolled out
+deployment "roja-compliance" successfully rolled out
+Waiting for deployment "roja-g-fwk" rollout to finish: 1 old replicas are pending termination...
+deployment "roja-g-fwk" successfully rolled out
+deployment "roja-ingestion" successfully rolled out
+deployment "roja-ingestion-common" successfully rolled out
+Waiting for deployment "roja-mcp" rollout to finish: 1 old replicas are pending termination...
+deployment "roja-mcp" successfully rolled out
+deployment "roja-mgmt" successfully rolled out
+deployment "roja-pipeline" successfully rolled out
+Waiting for deployment "roja-portal-gw" rollout to finish: 1 old replicas are pending termination...
+deployment "roja-portal-gw" successfully rolled out
+Waiting for deployment "roja-postgres-appdb" rollout to finish: 0 of 1 updated replicas are available...
+deployment "roja-postgres-appdb" successfully rolled out
+Waiting for deployment "roja-postgres-configdb" rollout to finish: 0 of 1 updated replicas are available...
+deployment "roja-postgres-configdb" successfully rolled out
+deployment "roja-py-utils" successfully rolled out
+deployment "roja-sra" successfully rolled out
+deployment "roja-ui" successfully rolled out
+deployment "rojacore" successfully rolled out
+Tue Dec  8 11:00:12 AM UTC 2026 INFO Concert attached to Hub on k3s
+
+================================================================================
+Tue Dec  8 11:00:12 AM UTC 2026 INFO STARTING INSTALLATION: Concert Data Apps
+================================================================================
+
+Tue Dec  8 11:00:12 AM UTC 2026 cfg_sw_ent_native: ibm-concert-dataapps
+Tue Dec  8 11:00:12 AM UTC 2026 ConfigMap dataapps-app-build-cfg-cm does not exist. Its a new deployment.
+Tue Dec  8 11:00:12 AM UTC 2026 DATAAPPS_k8s_cfg: sw_ent_native
+Tue Dec  8 11:00:12 AM UTC 2026 IMAGE TAG: v3.1.0-347-20261001.071447-v3.1.0.x
+Tue Dec  8 11:00:12 AM UTC 2026 NAMESPACE: ibm-concert-dataapps
+Tue Dec  8 11:00:12 AM UTC 2026 REGISTRY: cp.icr.io/cp/concert
+Tue Dec  8 11:00:12 AM UTC 2026 initiating setup for ibm-concert-dataapps..
+Tue Dec  8 11:00:13 AM UTC 2026 using existing namespace: ibm-concert-dataapps
+DNS_NAMESPACE_LABEL: kubernetes.io/metadata.name: kube-system
+Tue Dec  8 11:00:13 AM UTC 2026 setting up registry pull secrets for cp.icr.io/cp/concert
+secret/regcred created
+Tue Dec  8 11:00:14 AM UTC 2026 generating secrets
+Tue Dec  8 11:00:14 AM UTC 2026 setting up gatewy custom headers
+configmap/solis-headers-cm-dataapps created
+Tue Dec  8 11:00:14 AM UTC 2026 kc_kust: setup
+# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.
+serviceaccount/dataapps-mgmt-sa created
+role.rbac.authorization.k8s.io/dataapps-mgmt-role created
+rolebinding.rbac.authorization.k8s.io/dataapps-mgmt-rb created
+configmap/dataapps-app-cfg-cm created
+secret/dataapps-app-cfg-oob-secret created
+secret/dataapps-app-cfg-secret created
+job.batch/dataapps-mgmt-init-tls-job created
+Tue Dec  8 11:00:15 AM UTC 2026 setup: ibm-concert-dataapps
+
+Using config sw_ent_native
+Tue Dec  8 11:00:15 AM UTC 2026 sw_ent_native: ibm-concert-dataapps
+Tue Dec  8 11:00:15 AM UTC 2026 kc_kust: pre-reqs
+# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.
+serviceaccount/dataapps-app-sa created
+configmap/dataapps-app-build-cfg-cm created
+service/dataapps-postgres-svc created
+service/dataapps-redis-svc created
+persistentvolumeclaim/dataapps-pvc created
+deployment.apps/dataapps-postgres created
+deployment.apps/dataapps-redis created
+networkpolicy.networking.k8s.io/dataapps-default-deny-ingress-policy created
+networkpolicy.networking.k8s.io/dataapps-postgres-policy created
+networkpolicy.networking.k8s.io/dataapps-redis-policy created
+Tue Dec  8 11:00:16 AM UTC 2026 kc_kust: app-base
+# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.
+configmap/solis-env-cm-dataapps created
+service/dataapps-end-product-backend-svc created
+service/dataapps-ide-api-svc created
+service/dataapps-ide-svc created
+service/ibm-dataapps-solis-gw-svc created
+deployment.apps/dataapps-end-product-backend created
+deployment.apps/dataapps-ide created
+deployment.apps/dataapps-ide-api created
+deployment.apps/dataapps-solis-gw created
+networkpolicy.networking.k8s.io/dataapps-end-product-backend-policy created
+networkpolicy.networking.k8s.io/dataapps-ide-api-policy created
+networkpolicy.networking.k8s.io/dataapps-ide-policy created
+networkpolicy.networking.k8s.io/dataapps-solis-gw-policy created
+Waiting for deployment "dataapps-end-product-backend" rollout to finish: 0 of 1 updated replicas are available...
+deployment "dataapps-end-product-backend" successfully rolled out
+deployment "dataapps-ide" successfully rolled out
+deployment "dataapps-ide-api" successfully rolled out
+deployment "dataapps-postgres" successfully rolled out
+deployment "dataapps-redis" successfully rolled out
+deployment "dataapps-solis-gw" successfully rolled out
+Tue Dec  8 11:02:58 AM UTC 2026  DATAAPPS_k8s_cfg ibm-concert-dataapps : completed.
+
+--------------------------------------------------------------------------------
+Tue Dec  8 11:02:58 AM UTC 2026 INFO COMPLETED: Concert Data Apps - SUCCESS (Duration: 166s)
+--------------------------------------------------------------------------------
+
+Tue Dec  8 11:02:58 AM UTC 2026 INFO Setting up load balancer service for Data Apps...
+service/ibm-dataapps-solis-gw-svc-lb created
+Tue Dec  8 11:02:58 AM UTC 2026 INFO hub_url is set to https://9.46.75.118:13443
+Tue Dec  8 11:02:58 AM UTC 2026 INFO Attaching Hub to components
+/root/ibm-concert/dataapps/k8s/hub-attach ibm-concert-dataapps https://9.46.75.118:13443
+configmap/solis-env-cm-dataapps configured
+deployment.apps/dataapps-end-product-backend restarted
+deployment.apps/dataapps-ide restarted
+deployment.apps/dataapps-ide-api restarted
+deployment.apps/dataapps-postgres restarted
+deployment.apps/dataapps-redis restarted
+deployment.apps/dataapps-solis-gw restarted
+Waiting for deployment "dataapps-end-product-backend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "dataapps-end-product-backend" rollout to finish: 1 old replicas are pending termination...
+deployment "dataapps-end-product-backend" successfully rolled out
+deployment "dataapps-ide" successfully rolled out
+deployment "dataapps-ide-api" successfully rolled out
+Waiting for deployment "dataapps-postgres" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "dataapps-postgres" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "dataapps-postgres" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "dataapps-postgres" rollout to finish: 0 of 1 updated replicas are available...
+deployment "dataapps-postgres" successfully rolled out
+deployment "dataapps-redis" successfully rolled out
+deployment "dataapps-solis-gw" successfully rolled out
+Tue Dec  8 11:04:32 AM UTC 2026 INFO Data Apps attached to Hub on k3s
+
+================================================================================
+Tue Dec  8 11:04:32 AM UTC 2026 INFO STARTING INSTALLATION: Concert Workflows
+================================================================================
+
+2026-12-08 03:04:32 RUNID:1796727872 HUB_ACCESS_KEY environment variable detected. It will be used to configure the deployment
+
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║                     IBM Concert Workflows 3.1.0 INSTALLER CONFIG
+╠══════════════════════════════════════════════════════════════════════════════════╣
+║  Namespace:          ibm-concert-workflows
+║  Instance address:   gan-cprw21.fyre.ibm.com
+║  Preview:            false
+║  Image Registry:     cp.icr.io/cp/concert
+║  Pull Secret:        ibm-entitlement-key
+║  Installation Type:  on-prem
+║  Log File:           /root/ibm-concert/concert-workflows/bin/install-1796727872.log
+║  FaaS Enabled:       Yes
+║  Istio Enabled:      No
+╚══════════════════════════════════════════════════════════════════════════════════╝
+
+2026-12-08 03:04:32 RUNID:1796727872 Starting IBM Concert Workflows 3.1.0 installation
+2026-12-08 03:04:32 RUNID:1796727872 build_version file found. Parsing it...
+2026-12-08 03:04:32 RUNID:1796727872 Detected version: '3.1.0' build tag: 'v3.1.0-347-20261001.071447-v3.1.0.x'
+2026-12-08 03:04:32 RUNID:1796727872 Detecting cluster CLI installation...
+2026-12-08 03:04:32 RUNID:1796727872 Detecting cluster distribution...
+2026-12-08 03:04:32 RUNID:1796727872 Non OpenShift cluster distribution
+2026-12-08 03:04:32 RUNID:1796727872 Detecting cluster architecture...
+2026-12-08 03:04:33 RUNID:1796727872 Image architecture matches cluster architecture: x86_64
+2026-12-08 03:04:33 RUNID:1796727872 Cluster architecture: x86_64
+2026-12-08 03:04:33 RUNID:1796727872 Selected integrations only (integrations.cfg): false
+2026-12-08 03:04:33 RUNID:1796727872 cw-secrets not found in namespace ibm-concert-workflows - using internal databases
+
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║                     IBM Concert Workflows 3.1.0 ENVIRONMENT DETAILS
+╠══════════════════════════════════════════════════════════════════════════════════╣
+║  Architecture:      x86_64
+║  OpenShift Cluster: No
+║  Storage Class:     default
+║  MySQL:             Internal
+║  PostgreSQL:        Internal
+║  Objectstore:       Internal
+║  RabbitMQ:          Internal
+╚══════════════════════════════════════════════════════════════════════════════════╝
+
+2026-12-08 03:04:33 RUNID:1796727872 Testing kubectl connection to cluster...
+NAME      STATUS   AGE
+default   Active   7h10m
+2026-12-08 03:04:33 RUNID:1796727872 Validating Helm installation...
+2026-12-08 03:04:33 RUNID:1796727872 Namespace ibm-concert-workflows already exists
+2026-12-08 03:04:33 RUNID:1796727872 Inspecting namespace deployments...
+2026-12-08 03:04:33 RUNID:1796727872 Known deployments (rna-core) not detected. The existing namespace will be used to deploy the product.
+2026-12-08 03:04:33 RUNID:1796727872 Setting up registry pull secrets for cp.icr.io/cp/concert in namespace ibm-concert-workflows
+secret/ibm-entitlement-key created
+2026-12-08 03:04:34 RUNID:1796727872 Namespace ibm-concert-workflows-faas does not exist — will be managed by Helm
+2026-12-08 03:04:34 RUNID:1796727872 Creating backup: /root/ibm-concert/concert-workflows/bin/../charts/rna-core/values.yaml.bak
+2026-12-08 03:04:34 RUNID:1796727872 Updating resource requests in: /root/ibm-concert/concert-workflows/bin/../charts/rna-core/values.yaml
+2026-12-08 03:04:34 RUNID:1796727872   CPU request:    1m
+2026-12-08 03:04:34 RUNID:1796727872   Memory request: 32Mi
+2026-12-08 03:04:34 RUNID:1796727872
+2026-12-08 03:04:34 RUNID:1796727872 Workflows resource requests values updated: /root/ibm-concert/concert-workflows/bin/../charts/rna-core/values.yaml
+2026-12-08 03:04:34 RUNID:1796727872 Creating deployment config file...
+2026-12-08 03:04:34 RUNID:1796727872 AI is disabled - ensuring watsonx.ai configuration is removed...
+2026-12-08 03:04:34 RUNID:1796727872 Deployment config file created: /root/ibm-concert/concert-workflows/bin/rna-core-values.yaml
+2026-12-08 03:04:34 RUNID:1796727872 Starting the Helm deployment...
+Release "rna-core" does not exist. Installing it now.
+NAME: rna-core
+LAST DEPLOYED: Tue Dec  8 03:04:34 2026
+NAMESPACE: ibm-concert-workflows
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+2026-12-08 03:04:38 RUNID:1796727872 Helm deployment execution finished
+2026-12-08 03:04:38 RUNID:1796727872 FaaS Enabled: Creating pull secret for 'ibm-concert-workflows-faas' namespace
+2026-12-08 03:04:38 RUNID:1796727872 Setting up registry pull secrets for cp.icr.io/cp/concert in namespace ibm-concert-workflows-faas
+secret/ibm-entitlement-key created
+2026-12-08 03:04:39 RUNID:1796727872 Skipping the application route creation
+2026-12-08 03:04:39 RUNID:1796727872 Waiting for the stage: "API pods start"...
+2026-12-08 03:04:39 RUNID:1796727872 ... max wait time: 1200 seconds, checking every 2 seconds.
+2026-12-08 03:05:10 RUNID:1796727872 ...
+2026-12-08 03:05:40 RUNID:1796727872 ...
+2026-12-08 03:06:10 RUNID:1796727872 ...
+2026-12-08 03:06:42 RUNID:1796727872 ...
+2026-12-08 03:07:13 RUNID:1796727872 ...
+2026-12-08 03:07:44 RUNID:1796727872 ...
+2026-12-08 03:08:16 RUNID:1796727872 ...
+2026-12-08 03:08:46 RUNID:1796727872 ...
+2026-12-08 03:09:17 RUNID:1796727872 ...
+2026-12-08 03:09:28 RUNID:1796727872 Stage "API pods start" finished successfully
+2026-12-08 03:09:28 RUNID:1796727872 Waiting for the stage: "Install integrations job"...
+2026-12-08 03:09:28 RUNID:1796727872 ... max wait time: 2700 seconds, checking every 2 seconds.
+2026-12-08 03:09:59 RUNID:1796727872 ...
+2026-12-08 03:10:30 RUNID:1796727872 ...
+2026-12-08 03:11:01 RUNID:1796727872 ...
+2026-12-08 03:11:32 RUNID:1796727872 ...
+2026-12-08 03:12:04 RUNID:1796727872 ...
+2026-12-08 03:12:34 RUNID:1796727872 ...
+2026-12-08 03:13:06 RUNID:1796727872 ...
+2026-12-08 03:13:37 RUNID:1796727872 ...
+2026-12-08 03:14:08 RUNID:1796727872 ...
+2026-12-08 03:14:39 RUNID:1796727872 ...
+2026-12-08 03:15:10 RUNID:1796727872 ...
+2026-12-08 03:15:41 RUNID:1796727872 ...
+2026-12-08 03:16:12 RUNID:1796727872 ...
+2026-12-08 03:16:44 RUNID:1796727872 ...
+2026-12-08 03:17:15 RUNID:1796727872 ...
+2026-12-08 03:17:46 RUNID:1796727872 ...
+2026-12-08 03:18:17 RUNID:1796727872 ...
+2026-12-08 03:18:47 RUNID:1796727872 ...
+2026-12-08 03:19:18 RUNID:1796727872 ...
+2026-12-08 03:19:49 RUNID:1796727872 ...
+2026-12-08 03:20:20 RUNID:1796727872 ...
+2026-12-08 03:20:51 RUNID:1796727872 ...
+2026-12-08 03:21:22 RUNID:1796727872 ...
+2026-12-08 03:21:53 RUNID:1796727872 ...
+2026-12-08 03:22:24 RUNID:1796727872 ...
+2026-12-08 03:22:55 RUNID:1796727872 ...
+2026-12-08 03:23:21 RUNID:1796727872 Stage "Install integrations job" finished successfully
+2026-12-08 03:23:21 RUNID:1796727872 Checking for ConfigMap 'rna-core-pliant-instance-configmap' in namespace 'ibm-concert-workflows'...
+2026-12-08 03:23:21 RUNID:1796727872 Initial installation detected. Worker pods start will be actively monitored
+2026-12-08 03:23:21 RUNID:1796727872 Waiting for the stage: "Worker pods start"...
+2026-12-08 03:23:21 RUNID:1796727872 ... max wait time: 600 seconds, checking every 2 seconds.
+2026-12-08 03:23:52 RUNID:1796727872 ...
+2026-12-08 03:23:58 RUNID:1796727872 Stage "Worker pods start" finished successfully
+2026-12-08 03:23:58 RUNID:1796727872 Checking for ConfigMap 'rna-core-pliant-instance-configmap' in namespace 'ibm-concert-workflows'...
+2026-12-08 03:23:58 RUNID:1796727872 ConfigMap 'rna-core-pliant-instance-configmap' found. Patching key 'installation-complete' to 'true'...
+configmap/rna-core-pliant-instance-configmap patched
+2026-12-08 03:23:59 RUNID:1796727872 ConfigMap successfully patched
+2026-12-08 03:23:59 RUNID:1796727872 IBM Concert Workflows 3.1.0 installation finished successfully
+2026-12-08 03:23:59 RUNID:1796727872 --------------------------------------------------------------------------------------------------------------------------
+2026-12-08 03:23:59 RUNID:1796727872      Congratulations! You have successfully installed IBM Concert Workflows 3.1.0
+2026-12-08 03:23:59 RUNID:1796727872      You can take full advantage of the IBM Concert Workflows 3.1.0 functionality.
+2026-12-08 03:23:59 RUNID:1796727872 --------------------------------------------------------------------------------------------------------------------------
+Script execution log file: /root/ibm-concert/concert-workflows/bin/install-1796727872.log
+
+--------------------------------------------------------------------------------
+Tue Dec  8 11:23:59 AM UTC 2026 INFO COMPLETED: Concert Workflows - SUCCESS (Duration: 1167s)
+--------------------------------------------------------------------------------
+
+
+================================================================================
+Tue Dec  8 11:23:59 AM UTC 2026 INFO INSTALLATION SUMMARY
+================================================================================
+Tue Dec  8 11:23:59 AM UTC 2026 INFO Products successfully installed: 3
+Tue Dec  8 11:23:59 AM UTC 2026 INFO
+Tue Dec  8 11:23:59 AM UTC 2026 INFO   You can access IBM Concert at: https://gan-cprw21.fyre.ibm.com:12443
+Tue Dec  8 11:23:59 AM UTC 2026 INFO
+Tue Dec  8 11:23:59 AM UTC 2026 INFO
+Tue Dec  8 11:23:59 AM UTC 2026 INFO Note: In cloud environments (e.g., with LoadBalancers), the external IP address
+Tue Dec  8 11:23:59 AM UTC 2026 INFO       or hostname may differ from the locally determined address shown above
+Tue Dec  8 11:23:59 AM UTC 2026 INFO
+================================================================================
+
+
+================================================================================
+Tue Dec  8 11:23:59 AM UTC 2026 INFO DEPLOYMENT SUCCESSFUL
+================================================================================
+
+Tue Dec  8 11:23:59 AM UTC 2026 INFO No legacy directories found to clean up.

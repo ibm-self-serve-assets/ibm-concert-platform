@@ -406,7 +406,7 @@ Now you should be in a position to access the turbo lite installed as part of th
 ## 5. Installing capabilities
 <details><summary>Click for more info</summary>
 
-### 5.1 Attach Instana to the Platform Hub
+### 5.1 Attach Instana Capability to the Platform Hub
 
 1. Replace the **<INSTANCE_URL>** in the below command with your instana url.
 

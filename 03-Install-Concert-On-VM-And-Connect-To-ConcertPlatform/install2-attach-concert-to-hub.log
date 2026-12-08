@@ -1,0 +1,82 @@
+[root@gan-cp1 ibm-itom-assembly]# cd $INSTALL_DIR/ibm-platform-hub/bin
+[root@gan-cp1 bin]#   ./manage-product.sh --action=add --deployment-type=k8s \
+  --product-id=concert \
+  --instance-url=https://9.46.77.149:12443 \
+  --namespace=ibm-platform-hub \
+  --restart-hub=true
+[2026-12-08 11:37:40 UTC] [INFO] ==========================================
+[2026-12-08 11:37:40 UTC] [INFO] Product Instance Management ()
+[2026-12-08 11:37:40 UTC] [INFO] ==========================================
+[2026-12-08 11:37:40 UTC] [INFO] Creating infra directory: /root/ibm-itom-assembly/ibm-platform-hub/localstorage/volumes/infra
+[2026-12-08 11:37:40 UTC] [INFO] Using default instance ID: 0000-0000-0000-0000
+[2026-12-08 11:37:40 UTC] [INFO] Using Kubernetes CLI: kubectl
+[2026-12-08 11:37:40 UTC] [INFO] Namespace: ibm-platform-hub
+[2026-12-08 11:37:40 UTC] [INFO] Deployment type: Kubernetes
+[2026-12-08 11:37:40 UTC] [INFO] Adding product to Kubernetes ConfigMap: concert
+configmap/solis-account-instances-cm patched
+[2026-12-08 11:37:41 UTC] [SUCCESS] Product instance added to ConfigMap
+[2026-12-08 11:37:41 UTC] [INFO] Restarting Hub deployment in namespace ibm-platform-hub
+deployment.apps/ibm-solis-core restarted
+deployment.apps/ibm-solis-embedded-db restarted
+deployment.apps/ibm-solis-embedded-keycloak restarted
+deployment.apps/ibm-solis-hub-gw restarted
+deployment.apps/ibm-solis-ui restarted
+[2026-12-08 11:37:41 UTC] [INFO] Waiting for Hub deployment to be ready...
+deployment.apps/ibm-solis-core condition met
+deployment.apps/ibm-solis-embedded-db condition met
+deployment.apps/ibm-solis-embedded-keycloak condition met
+deployment.apps/ibm-solis-hub-gw condition met
+deployment.apps/ibm-solis-ui condition met
+[2026-12-08 11:39:14 UTC] [INFO] Waiting for ibm-solis-hub-gw pod to be exec-ready...
+[2026-12-08 11:39:15 UTC] [SUCCESS] Hub deployment restarted successfully
+[2026-12-08 11:39:15 UTC] [INFO] Waiting for Keycloak bootstrap to complete...
+[2026-12-08 11:39:26 UTC] [INFO] Keycloak bootstrap completed. Waiting 90 seconds before proceeding...
+[2026-12-08 11:39:26 UTC] [INFO] Waiting before proceeding... (90 seconds remaining)
+[2026-12-08 11:39:41 UTC] [INFO] Waiting before proceeding... (75 seconds remaining)
+[2026-12-08 11:39:56 UTC] [INFO] Waiting before proceeding... (60 seconds remaining)
+[2026-12-08 11:40:11 UTC] [INFO] Waiting before proceeding... (45 seconds remaining)
+[2026-12-08 11:40:26 UTC] [INFO] Waiting before proceeding... (30 seconds remaining)
+[2026-12-08 11:40:41 UTC] [INFO] Waiting before proceeding... (15 seconds remaining)
+[2026-12-08 11:40:56 UTC] [INFO] Continuing with Keycloak configuration
+[2026-12-08 11:40:57 UTC] [INFO] OOB Keycloak detected - managing redirect URI...
+[2026-12-08 11:40:57 UTC] [INFO] Setting Keycloak rootUrl to: https://9.46.77.149:12443
+[2026-12-08 11:40:57 UTC] [INFO] Validate arguments and initialize vars...
+[2026-12-08 11:40:57 UTC] [INFO] Manage Keycloak Redirect URIs:
+[2026-12-08 11:40:57 UTC] [INFO]   Action: add
+[2026-12-08 11:40:57 UTC] [INFO]   Keycloak Server URL: https://9.46.75.118:13443/sys/internal/kc
+[2026-12-08 11:40:57 UTC] [INFO]   Hub Namespace: ibm-platform-hub
+[2026-12-08 11:40:57 UTC] [INFO]   Product URL to Add: https://9.46.77.149:12443
+[2026-12-08 11:40:57 UTC] [INFO]   Entrypoint URL (rootUrl): https://9.46.77.149:12443
+[2026-12-08 11:40:57 UTC] [INFO]   Keycloak Admin username: <not specified, use default temporary bootstrap user>
+[2026-12-08 11:40:57 UTC] [INFO] Managing redirect URIs initiated
+[2026-12-08 11:40:57 UTC] [INFO] Get Keycloak default temporary bootstrap admin credentials...
+[2026-12-08 11:40:57 UTC] [INFO] Retrieving Keycloak bootstrap credentials from pod...
+[2026-12-08 11:40:58 UTC] [INFO] Successfully retrieved bootstrap credentials
+[2026-12-08 11:40:58 UTC] [INFO] Getting admin token...
+[2026-12-08 11:40:58 UTC] [INFO] Obtaining admin access token...
+[2026-12-08 11:41:02 UTC] [INFO] Successfully obtained admin token
+[2026-12-08 11:41:02 UTC] [INFO] Getting client UUID...
+[2026-12-08 11:41:03 UTC] [INFO] Adding redirect URI for product: https://9.46.77.149:12443
+[2026-12-08 11:41:03 UTC] [INFO] Adding redirect URI: https://9.46.77.149:12443/platform_hub*
+[2026-12-08 11:41:03 UTC] [SUCCESS] Redirect URI added successfully
+[2026-12-08 11:41:03 UTC] [INFO] Updating client rootUrl to entrypoint: https://9.46.77.149:12443
+[2026-12-08 11:41:03 UTC] [INFO] Updating client rootUrl to: https://9.46.77.149:12443
+[2026-12-08 11:41:04 UTC] [SUCCESS] Client rootUrl updated successfully
+
+Redirect URI Addition Completed Successfully!
+=========================================================
+
+Product URL         : https://9.46.77.149:12443
+Redirect URI Added  : https://9.46.77.149:12443/platform_hub/*
+Root URL Updated    : https://9.46.77.149:12443
+
+=========================================================
+
+
+[2026-12-08 11:41:04 UTC] WARN The KC_BOOTSTRAP_ADMIN_USERNAME and KC_BOOTSTRAP_ADMIN_PASSWORD are temporary credentials. To establish a permanent admin setup, you must log in to the Keycloak console using these temporary credentials and create a new permanent admin username and password.
+=========================================================
+
+[2026-12-08 11:41:04 UTC] [SUCCESS] Keycloak redirect URI managed successfully
+[2026-12-08 11:41:04 UTC] [INFO] ==========================================
+[2026-12-08 11:41:04 UTC] [SUCCESS] Product instance operation completed successfully
+[2026-12-08 11:41:04 UTC] [INFO] ==========================================
