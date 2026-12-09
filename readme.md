@@ -1,12 +1,9 @@
 # IBM Concert Platform
 
 
-## 1. Installation and deployment options
+## 1. Concert Platform Deployment options
 
-### Concert can be consumed as SaaS or self-hosted
-
-Concert Platform can be consumed as 
-
+#### Concert can be consumed as SaaS or self-hosted
 - SaaS (provisioned from the IBM SaaS Console), 
 - Linux VM as containerized services, 
 - Kubernetes using OpenShift, Amazon EKS
@@ -23,7 +20,7 @@ For the self-hosted platform,
 
 <img src="images/img2.png" >
 
-### VM deployment: single node, k3s-based, containerized
+### VM deployment requirements
 
 - VM deployments are single node and run on k3s on x86. 
 - Supported operating systems include RHEL 9 and 10, SUSE and Ubuntu 22.04, 24.04 and 26.04 (per the 3.0.4 docs). 
@@ -33,7 +30,9 @@ For the self-hosted platform,
 
 <img src="images/img3.png" >
 
-## VM based Install with Single capability
+## 2. VM based Deployment 
+
+### VM based Deployment with Single capability
 
 There are 4 combinations avilable for the Single capability
 1. Hub and Concert on the same VM (the default, where the Concert setup installs the hub)
@@ -43,7 +42,7 @@ There are 4 combinations avilable for the Single capability
 
 <img src="images/img4.png" >
 
-### VM based Install with Multi-capability
+### VM based Deployment with Multi-capability
 
 There are 4 combinations avilable for the Multi-capability.
 
@@ -57,7 +56,7 @@ The combinations shown with each product on its own VM, cluster or host.
 
 <img src="images/img5.png" >
 
-## 2. Installation Guide
+## 3. Installation Guide
 
 Installation guides are given below.
 
